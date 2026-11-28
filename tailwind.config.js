@@ -6,6 +6,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        brandColor: "#392474",
         primary: "#16A34A",
         secondary: "#15803D",
         background: "#F8FAFC",
