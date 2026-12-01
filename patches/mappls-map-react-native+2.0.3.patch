@@ -1,0 +1,6 @@
+diff --git a/node_modules/mappls-map-react-native/android/build.gradle b/node_modules/mappls-map-react-native/android/build.gradle
+--- a/node_modules/mappls-map-react-native/android/build.gradle
++++ b/node_modules/mappls-map-react-native/android/build.gradle
+@@ -93 +93 @@
+-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
++            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

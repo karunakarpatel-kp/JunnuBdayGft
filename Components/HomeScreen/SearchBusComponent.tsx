@@ -21,7 +21,6 @@ const SearchBusComponent = () => {
             onPress={onSearchIconPressHandler}
           />
         </View>
-
         <View className="flex-1">
           <TextInput
             className="bg-white text-base "

@@ -41,3 +41,8 @@ example
 # generated native folders
 /ios
 /android
+
+
+config/mappls/
+android/app/*.a.conf
+android/app/*.a.olf

@@ -5,10 +5,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
-      "@/assets/*": ["./assets/*"],
-      "@/HomeScreenComponents/*": ["./Components/HomeScreen/*"],
-      "@/Store/*": ["./Store/*"],
-      "@/Slices/*": ["./Store/Slices/*"]
+      "@/assets/*": ["./assets/*"]
     }
   },
   "include": [
