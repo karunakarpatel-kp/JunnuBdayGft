@@ -1,14 +1,15 @@
 {
   "expo": {
-    "name": "JunnuBdayGft",
-    "slug": "JunnuBdayGft",
+    "name": "junnuBdyGft",
+    "slug": "junnuBdyGft",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "junnubdaygft",
+    "scheme": "junnu",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.karunakarpatel.junnuBdyGft"
     },
     "android": {
       "adaptiveIcon": {
@@ -22,7 +23,7 @@
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION"
       ],
-      "package": "com.karunakar_patel.JunnuBdayGft"
+      "package": "com.karunakarpatel.junnuBdyGft"
     },
     "web": {
       "output": "server",
@@ -45,8 +46,7 @@
           "requestLocationPermission": true,
           "locationPermission": "Allow $(PRODUCT_NAME) to use your location"
         }
-      ],
-      "./plugins/withMapplsAndroid.js"
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
