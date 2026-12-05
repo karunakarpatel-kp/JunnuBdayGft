@@ -1,6 +1,7 @@
 import { View, Text, Image } from "react-native";
-import ordinaryBusImg from "../../assets/BusIcons/ordinaryBus.png";
-import deluxeBusImg from "../../assets/BusIcons/deluxeBus.png";
+
+const ordinaryBusImg = require("../../assets/BusIcons/ordinaryBus.png");
+const deluxeBusImg = require("../../assets/BusIcons/deluxeBus.png");
 
 const NearyByBuses = () => {
   return (
