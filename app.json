@@ -23,7 +23,12 @@
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION"
       ],
-      "package": "com.karunakarpatel.junnuBdyGft"
+      "package": "com.karunakarpatel.junnuBdyGft",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBc54F0EZKkuylADyJA-hjmR0m2lAvPOo0"
+        }
+      }
     },
     "web": {
       "output": "server",

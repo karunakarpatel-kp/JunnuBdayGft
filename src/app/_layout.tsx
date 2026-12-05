@@ -1,8 +1,7 @@
-import { View } from "react-native";
+import { View, StatusBar } from "react-native";
 import { Stack } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { Provider } from "react-redux";
-import { StatusBar } from "expo-status-bar";
 
 import centralStore from "../../Store/CentralStore";
 import "../../global.css";
@@ -12,7 +11,7 @@ const RootLayoutNav = () => {
     <SafeAreaProvider>
       <Provider store={centralStore}>
         <View className="flex-1">
-          <StatusBar />
+          <StatusBar barStyle="light-content" />
           <Stack>
             <Stack.Screen name="(Tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="login" options={{ headerShown: false }} />

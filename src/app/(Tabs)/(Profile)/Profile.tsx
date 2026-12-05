@@ -1,6 +1,6 @@
 import { View, Text } from "react-native";
 
-const MoreScreen = () => {
+const ProfileScreen = () => {
   return (
     <View>
       <Text>Here is the More Screen Text</Text>
@@ -8,4 +8,4 @@ const MoreScreen = () => {
   );
 };
 
-export default MoreScreen;
+export default ProfileScreen;

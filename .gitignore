@@ -42,6 +42,10 @@ example
 /ios
 /android
 
+#Agent 
+Project.md
+ProjectRoadMap.md
+Technical.md
 
 config/mappls/
 android/app/*.a.conf
