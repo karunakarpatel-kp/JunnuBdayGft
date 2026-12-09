@@ -1,25 +1,25 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  value: 0,
+  userLocation: {},
 };
 
 const counterSlice = createSlice({
   name: "Counter Slice",
   initialState,
   reducers: {
-    increment: (state) => {
-      state.value = +1;
+    userLocation: (state, action) => {
+      state.userLocation = action.payload;
     },
-    decrement: (state) => {
-      state.value = -1;
-    },
-    incrementByAmount: (state, action) => {
-      state.value += action.payload;
-    },
+    // decrement: (state) => {
+    //   state.value = -1;
+    // },
+    // incrementByAmount: (state, action) => {
+    //   state.value += action.payload;
+    // },
   },
 });
 
-export const { increment, decrement, incrementByAmount } = counterSlice.actions;
+export const { userLocation } = counterSlice.actions;
 
 export default counterSlice.reducer;

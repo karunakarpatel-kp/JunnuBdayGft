@@ -4,7 +4,6 @@ import { StatusBar, View } from "react-native";
 const HomeScreenLayout = () => {
   return (
     <View style={{ flex: 1 }}>
-      <StatusBar barStyle="light-content" />
       <Stack
         screenOptions={{
           headerShown: false,

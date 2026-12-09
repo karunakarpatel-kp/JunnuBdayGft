@@ -5,7 +5,7 @@ import SearchBusComponent from "Components/HomeScreen/SearchBusComponent";
 
 const HomeScreen = () => {
   return (
-    <View>
+    <View className="">
       <View className="bg-white">
         <View className="">
           <SearchBusComponent />

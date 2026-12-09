@@ -1,6 +1,6 @@
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { View, Text, Pressable, StatusBar } from "react-native";
 
 const TabsRootLayout = () => {
@@ -49,7 +49,15 @@ const TabsRootLayout = () => {
   };
 
   return (
-    <SafeAreaProvider>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: "#392474",
+        margin: 0,
+        padding: 0,
+        gap: 0,
+      }}
+    >
       <StatusBar barStyle="light-content" />
       <Tabs>
         <Tabs.Screen
@@ -61,6 +69,7 @@ const TabsRootLayout = () => {
             headerRight: (props: any) => (
               <HeaderRightComponent tintColor={props.tintColor} />
             ),
+            headerStatusBarHeight: 5,
             headerStyle: {
               backgroundColor: "#392474",
             },
@@ -123,7 +132,7 @@ const TabsRootLayout = () => {
           }}
         />
       </Tabs>
-    </SafeAreaProvider>
+    </SafeAreaView>
   );
 };
 
