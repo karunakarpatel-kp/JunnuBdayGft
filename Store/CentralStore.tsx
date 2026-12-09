@@ -1,12 +1,16 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { useDispatch, useSelector } from "react-redux";
+import devToolsEnhancer from "redux-devtools-expo-dev-plugin";
 
-import counterSlice from "./Slices/counterSlice";
+import userLocation from "./Slices/userLocationSlice";
 
 const centralStore = configureStore({
   reducer: {
-    counter: counterSlice,
+    userLocation: userLocation,
   },
+  devTools: false,
+  enhancers: (getDefaultEnhancers) =>
+    getDefaultEnhancers().concat(devToolsEnhancer()),
 });
 
 export default centralStore;

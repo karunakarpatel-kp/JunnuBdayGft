@@ -1,9 +1,23 @@
-import { Text, View } from "react-native";
-import MapUI from "Components/HomeScreen/MapUI";
+import { Button, Text, View } from "react-native";
+
 import NearyByBuses from "Components/HomeScreen/NearyByBuses";
 import SearchBusComponent from "Components/HomeScreen/SearchBusComponent";
+import HomeScreenMapUI from "Components/HomeScreen/HomeScreeMapUI";
+
+import { callUserLocationAccessService } from "Store/Slices/userLocationSlice";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "Store/CentralStore";
+import { useEffect } from "react";
 
 const HomeScreen = () => {
+  const dispatch = useDispatch<AppDispatch>();
+
+  // When the user login or lands on HomeScreen UI, we need to grab userLocation.
+
+  useEffect(() => {
+    dispatch(callUserLocationAccessService());
+  }, []);
+
   return (
     <View className="">
       <View className="bg-white">
@@ -14,7 +28,7 @@ const HomeScreen = () => {
 
       <View className="flex flex-col justify-items-end">
         <View className="border-0 border-black h-[62%] flex-3">
-          <MapUI />
+          <HomeScreenMapUI />
         </View>
         {/* NearByBus Componenet */}
         <View className="text-center border-0 border-red-500 ">
