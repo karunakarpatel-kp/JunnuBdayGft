@@ -4,9 +4,7 @@ import { View } from "react-native";
 import { useAppSelector } from "Store/CentralStore";
 
 const HomeScreenMapUI = () => {
-  const PrsntUserLocation = useAppSelector(
-    (state) => state.userLocation.PrsntUserLocation,
-  );
+  const PrsntUserLocation = useAppSelector((state) => state.userLocation.PrsntUserLocation);
 
   return (
     <View className="flex-1">

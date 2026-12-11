@@ -13,9 +13,7 @@ const TabsRootLayout = () => {
           </Text>
         </View>
         <View className="">
-          <Text className="text-white font-semibold text-xl">
-            Where Is My Bus
-          </Text>
+          <Text className="text-white font-semibold text-xl">Where Is My Bus</Text>
           <Text className="text-white text-sm">This is custom app</Text>
         </View>
       </View>
@@ -35,11 +33,7 @@ const TabsRootLayout = () => {
     return (
       <View className="flex-row gap-6">
         <Pressable onPress={onNotificationPressHandler}>
-          <Ionicons
-            name="notifications-circle-outline"
-            size={28}
-            color={tintColor}
-          />
+          <Ionicons name="notifications-circle-outline" size={28} color={tintColor} />
         </Pressable>
         <Pressable onPress={onProfilePressHandler} style={{ marginRight: 9 }}>
           <Ionicons name="person-circle-outline" size={28} color={tintColor} />
@@ -52,23 +46,21 @@ const TabsRootLayout = () => {
     <SafeAreaView
       style={{
         flex: 1,
-        backgroundColor: "#392474",
+        // backgroundColor: "#392474",
         margin: 0,
         padding: 0,
         gap: 0,
       }}
     >
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
       <Tabs>
         <Tabs.Screen
           name="(Home)"
           options={{
             title: "Home",
-            headerShown: true,
+            headerShown: false,
             headerTitle: () => <HeaderTitleComponent />,
-            headerRight: (props: any) => (
-              <HeaderRightComponent tintColor={props.tintColor} />
-            ),
+            headerRight: (props: any) => <HeaderRightComponent tintColor={props.tintColor} />,
             headerStatusBarHeight: 5,
             headerStyle: {
               backgroundColor: "#392474",
@@ -77,9 +69,7 @@ const TabsRootLayout = () => {
             headerTitleStyle: {
               fontWeight: "bold",
             },
-            tabBarIcon: ({ color, size }: any) => (
-              <Ionicons name="home-outline" color={color} size={size} />
-            ),
+            tabBarIcon: ({ color, size }: any) => <Ionicons name="home-outline" color={color} size={size} />,
           }}
         />
 
@@ -90,9 +80,7 @@ const TabsRootLayout = () => {
             // Header is Hidden In Here...!
             headerShown: false,
             headerTitle: () => <HeaderTitleComponent />,
-            headerRight: (props: any) => (
-              <HeaderRightComponent tintColor={props.tintColor} />
-            ),
+            headerRight: (props: any) => <HeaderRightComponent tintColor={props.tintColor} />,
             headerStyle: {
               backgroundColor: "#392474",
             },
@@ -100,9 +88,7 @@ const TabsRootLayout = () => {
             headerTitleStyle: {
               fontWeight: "bold",
             },
-            tabBarIcon: ({ color, size }: any) => (
-              <Ionicons name="compass-outline" color={color} size={size} />
-            ),
+            tabBarIcon: ({ color, size }: any) => <Ionicons name="compass-outline" color={color} size={size} />,
           }}
         />
         <Tabs.Screen
@@ -122,13 +108,7 @@ const TabsRootLayout = () => {
             headerTitleStyle: {
               fontWeight: "bold",
             },
-            tabBarIcon: ({ color, size }: any) => (
-              <Ionicons
-                name="person-circle-outline"
-                color={color}
-                size={size}
-              />
-            ),
+            tabBarIcon: ({ color, size }: any) => <Ionicons name="person-circle-outline" color={color} size={size} />,
           }}
         />
       </Tabs>

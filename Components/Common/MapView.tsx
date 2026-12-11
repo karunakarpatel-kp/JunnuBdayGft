@@ -40,14 +40,15 @@ const MapView = (props: MapViewProps) => {
         uiSettings={
           {
             // compassEnabled: true,
-            // myLocationButtonEnabled: false,
+            // myLocationButtonEnabled: true,
+            // mapToolbarEnabled: true,
             // zoomControlsEnabled: false,
             // tiltGesturesEnabled: false,
           }
         }
         properties={{
           mapType: GoogleMaps.MapType.NORMAL,
-          isMyLocationEnabled: false,
+          isMyLocationEnabled: true,
           mapStyleOptions: {
             json: JSON.stringify(customMapStyling),
           },

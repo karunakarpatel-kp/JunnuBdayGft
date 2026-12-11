@@ -52,50 +52,39 @@ const initialState: userLocationState = {
 
 // Call below service to get user location access.
 
-export const callUserLocationAccessService = createAsyncThunk(
-  "getUserLocationAccess",
-  async (_, thunkAPI) => {
-    try {
-      const permissionStatus =
-        await Location.requestForegroundPermissionsAsync();
+export const callUserLocationAccessService = createAsyncThunk("getUserLocationAccess", async (_, thunkAPI) => {
+  try {
+    const permissionStatus = await Location.requestForegroundPermissionsAsync();
 
-      if (permissionStatus.status != "granted") {
-        throw new Error("Permission is not granted");
-      }
-
-      const lastSeenLocation = await Location.getLastKnownPositionAsync({
-        maxAge: 60000,
-        requiredAccuracy: 100,
-      });
-
-      if (lastSeenLocation !== null) {
-        thunkAPI.dispatch(sendUserLocation(lastSeenLocation?.coords as any));
-      }
-
-      if (permissionStatus.status === "granted") {
-        const currentLocation = await Location.getCurrentPositionAsync();
-        thunkAPI.dispatch(sendUserLocation(currentLocation.coords));
-      }
-    } catch (error: any) {
-      throw new Error("Error with ForeGround Permission Async", error);
+    if (permissionStatus.status !== "granted") {
+      throw new Error("Permission is not granted");
     }
-  },
-);
+
+    const lastSeenLocation = await Location.getLastKnownPositionAsync({
+      maxAge: 60000,
+      requiredAccuracy: 100,
+    });
+
+    if (lastSeenLocation !== null) {
+      thunkAPI.dispatch(sendUserLocation(lastSeenLocation.coords));
+    }
+
+    const currentLocation = await Location.getCurrentPositionAsync();
+    thunkAPI.dispatch(sendUserLocation(currentLocation.coords));
+    return currentLocation.coords;
+  } catch (error: any) {
+    throw new Error(error?.message || "Error with ForeGround Permission Async");
+  }
+});
 
 const userLocationSlice = createSlice({
   name: "userLocationSlice",
   initialState,
   reducers: {
-    getLocationCoordinates: (
-      state: userLocationState,
-      action: PayloadAction<locationCoordinates>,
-    ) => {
+    getLocationCoordinates: (state: userLocationState, action: PayloadAction<locationCoordinates>) => {
       state.locationCoordinates = action.payload;
     },
-    sendUserLocation: (
-      state: userLocationState,
-      action: PayloadAction<locationCoordinates>,
-    ) => {
+    sendUserLocation: (state: userLocationState, action: PayloadAction<locationCoordinates>) => {
       state.PrsntUserLocation = action.payload;
     },
   },
@@ -103,13 +92,10 @@ const userLocationSlice = createSlice({
     builder.addCase(callUserLocationAccessService.pending, (state, action) => {
       state.userLocationAccess.status = "PENDING";
     });
-    builder.addCase(
-      callUserLocationAccessService.fulfilled,
-      (state, action) => {
-        state.userLocationAccess.status = "FULFILLED";
-        state.userLocationAccess.data = action.payload;
-      },
-    );
+    builder.addCase(callUserLocationAccessService.fulfilled, (state, action) => {
+      state.userLocationAccess.status = "FULFILLED";
+      state.userLocationAccess.data = action.payload;
+    });
     builder.addCase(callUserLocationAccessService.rejected, (state, action) => {
       state.userLocationAccess.error = action.payload;
       state.userLocationAccess.status = "REJECTED";
@@ -117,7 +103,6 @@ const userLocationSlice = createSlice({
   },
 });
 
-export const { sendUserLocation, getLocationCoordinates } =
-  userLocationSlice.actions;
+export const { sendUserLocation, getLocationCoordinates } = userLocationSlice.actions;
 
 export default userLocationSlice.reducer;

@@ -3,14 +3,15 @@ import { useDispatch, useSelector } from "react-redux";
 import devToolsEnhancer from "redux-devtools-expo-dev-plugin";
 
 import userLocation from "./Slices/userLocationSlice";
+import popularDestinationSlice from "./Slices/popularDestinationSlice";
 
 const centralStore = configureStore({
   reducer: {
     userLocation: userLocation,
+    popularDestinatonSlice: popularDestinationSlice,
   },
   devTools: false,
-  enhancers: (getDefaultEnhancers) =>
-    getDefaultEnhancers().concat(devToolsEnhancer()),
+  enhancers: (getDefaultEnhancers) => getDefaultEnhancers().concat(devToolsEnhancer()),
 });
 
 export default centralStore;
