@@ -6,7 +6,7 @@ import { useMemo, useRef } from "react";
 
 const HomeScreenBottomSheet = () => {
   const bottomSheetRef = useRef<BottomSheet>(null);
-  const snapPoints = useMemo(() => ["40%", "65%", "100%"], []);
+  const snapPoints = useMemo(() => ["40%", "55%", "85%"], []);
 
   return (
     <BottomSheet index={0} ref={bottomSheetRef} snapPoints={snapPoints} enableDynamicSizing={false}>

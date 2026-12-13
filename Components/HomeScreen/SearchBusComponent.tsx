@@ -1,13 +1,33 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useEffect, useState } from "react";
 import { View, TextInput } from "react-native";
 
 const SearchBusComponent = () => {
+  const [inputDestination, setInputDestination] = useState<string>("");
   const onMicPressHandler = () => {
     alert("Mic Icon Pressed");
   };
   const onSearchIconPressHandler = () => {
     alert("Search Icon Pressed");
   };
+
+  const onUserInputHandler = (text: string) => {
+    setInputDestination(text);
+  };
+
+  // deBounce Login In Here...!
+  useEffect(() => {
+    const query = inputDestination.trim();
+
+    if (query.length < 2) return;
+
+    const timeOut = setTimeout(() => {
+      console.log("Search for", query);
+    }, 400);
+
+    return () => clearInterval(timeOut);
+  }, [inputDestination]);
+
   return (
     <View className="bg-white">
       <View className="flex-row mx-2 mb-2 ">
@@ -20,6 +40,7 @@ const SearchBusComponent = () => {
             placeholder="Search Bus, route or stop ..."
             placeholderTextColor="black"
             style={{ color: "black" }}
+            onChangeText={onUserInputHandler}
           />
         </View>
         <View className="bg-slate-100 justify-center align-middle pl-2 pr-3 rounded-r-lg">
