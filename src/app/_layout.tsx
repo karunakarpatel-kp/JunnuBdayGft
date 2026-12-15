@@ -13,8 +13,10 @@ const RootLayoutNav = () => {
         <View className="flex-1">
           <StatusBar barStyle="light-content" />
           <Stack>
+            <Stack.Screen name="index" options={{ headerShown: false }} />
+            <Stack.Screen name="Login" options={{ headerShown: false }} />
+            <Stack.Screen name="Permissions" options={{ headerShown: false }} />
             <Stack.Screen name="(Tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="login" options={{ headerShown: false }} />
           </Stack>
         </View>
       </Provider>
