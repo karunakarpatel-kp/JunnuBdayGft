@@ -18,6 +18,11 @@ const LoginScreen = () => {
     return () => clearTimeout(timeOut);
   };
 
+  // Remove it after working on SplashScreen UI...
+  // useEffect(() => {
+  //   router.navigate("/SplashScreen");
+  // }, []);
+
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} className="flex-1 bg-white">
       <ScrollView className="flex-1" contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
