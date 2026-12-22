@@ -14,41 +14,41 @@ const data = [
     busStopName: "Warangal Bus Station",
     busStopRoutes: "Routes: 1, 2, 3,4  ",
   },
-  {
-    id: 2,
-    busStopName: "Warangal Bus Station",
-    busStopRoutes: "Routes: 1, 2, 3,4  ",
-  },
-  {
-    id: 3,
-    busStopName: "Warangal Bus Station",
-    busStopRoutes: "Routes: 1, 2, 3,4  ",
-  },
-  {
-    id: 4,
-    busStopName: "Warangal Bus Station",
-    busStopRoutes: "Routes: 1, 2, 3,4  ",
-  },
-  {
-    id: 5,
-    busStopName: "Warangal Bus Station",
-    busStopRoutes: "Routes: 1, 2, 3,4  ",
-  },
-  {
-    id: 6,
-    busStopName: "Warangal Bus Station",
-    busStopRoutes: "Routes: 1, 2, 3,4  ",
-  },
-  {
-    id: 7,
-    busStopName: "Warangal Bus Station",
-    busStopRoutes: "Routes: 1, 2, 3,4  ",
-  },
-  {
-    id: 8,
-    busStopName: "Warangal Bus Station",
-    busStopRoutes: "Routes: 1, 2, 3,4  ",
-  },
+  // {
+  //   id: 2,
+  //   busStopName: "Warangal Bus Station",
+  //   busStopRoutes: "Routes: 1, 2, 3,4  ",
+  // },
+  // {
+  //   id: 3,
+  //   busStopName: "Warangal Bus Station",
+  //   busStopRoutes: "Routes: 1, 2, 3,4  ",
+  // },
+  // {
+  //   id: 4,
+  //   busStopName: "Warangal Bus Station",
+  //   busStopRoutes: "Routes: 1, 2, 3,4  ",
+  // },
+  // {
+  //   id: 5,
+  //   busStopName: "Warangal Bus Station",
+  //   busStopRoutes: "Routes: 1, 2, 3,4  ",
+  // },
+  // {
+  //   id: 6,
+  //   busStopName: "Warangal Bus Station",
+  //   busStopRoutes: "Routes: 1, 2, 3,4  ",
+  // },
+  // {
+  //   id: 7,
+  //   busStopName: "Warangal Bus Station",
+  //   busStopRoutes: "Routes: 1, 2, 3,4  ",
+  // },
+  // {
+  //   id: 8,
+  //   busStopName: "Last Bus Stop",
+  //   busStopRoutes: "Routes: 1, 2, 3,4  ",
+  // },
 ];
 
 const onStopPrsHandler = (item: (typeof data)[number]) => {
@@ -85,7 +85,7 @@ const NearByStops = () => {
         <View>
           <View className="flex flex-row justify-center items-center border-b border-b-slate-100 my-4">
             <Text className="text-left pl-2 text-2xl font-semibold py-2">
-              NearByBusses
+              Nearby buses
               <Text className="text-sm text-gray-500 ">(On This Route)</Text>
             </Text>
             <Text className="flex-1 text-right pr-3 font-bold text-brandColor">See All</Text>
@@ -99,6 +99,7 @@ const NearByStops = () => {
           </View>
         </View>
       }
+      ListFooterComponent={<View className="pb-11"></View>}
     />
   );
 };

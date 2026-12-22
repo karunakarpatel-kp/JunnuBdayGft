@@ -37,7 +37,7 @@ const SearchBusComponent = () => {
         <View className="flex-1">
           <TextInput
             className="bg-slate-100 text-base "
-            placeholder="Search Bus, route or stop ..."
+            placeholder="Where are you going?"
             placeholderTextColor="black"
             style={{ color: "black" }}
             onChangeText={onUserInputHandler}

@@ -11,7 +11,7 @@ const HomeScreenBottomSheet = () => {
   return (
     <BottomSheet index={0} ref={bottomSheetRef} snapPoints={snapPoints} enableDynamicSizing={false}>
       <View className="bg-white sticky top-0">
-        <View className="">
+        <View className="pb-0">
           <SearchBusComponent />
         </View>
         <NearByStops />

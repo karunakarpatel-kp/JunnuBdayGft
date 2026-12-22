@@ -19,7 +19,7 @@ const MapView = (props: MapViewProps) => {
     maxWidth: 35,
   });
   return (
-    <View className="flex-1">
+    <View className="flex-1 relative">
       <GoogleMaps.View
         style={styles.mapContainer}
         cameraPosition={{

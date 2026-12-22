@@ -70,7 +70,7 @@ const NearyByBuses = () => {
       renderItem={renderItem}
       keyExtractor={(item) => String(item.id)}
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 12 }}
+      contentContainerStyle={{ paddingHorizontal: 5 }}
       ItemSeparatorComponent={() => <View style={{ width: 12 }} />}
     />
   );
