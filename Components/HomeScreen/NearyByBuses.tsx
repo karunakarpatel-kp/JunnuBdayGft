@@ -1,7 +1,7 @@
 import { View, Text, Image, Pressable } from "react-native";
 import { FlatList } from "react-native-gesture-handler";
-import { useAppDispatch } from "Store/CentralStore";
-import { sendUserLocation } from "Store/Slices/userLocationSlice";
+import { useAppDispatch } from "@Store/CentralStore";
+import { sendUserLocation } from "@Store/Slices/userLocationSlice";
 
 const ordinaryBusImg = require("../../assets/BusIcons/ordinaryBus.png");
 const deluxeBusImg = require("../../assets/BusIcons/deluxeBus.png");
@@ -65,6 +65,7 @@ const NearyByBuses = () => {
   return (
     <FlatList
       horizontal
+      style={{ flexGrow: 0 }}
       data={data}
       renderItem={renderItem}
       keyExtractor={(item) => String(item.id)}

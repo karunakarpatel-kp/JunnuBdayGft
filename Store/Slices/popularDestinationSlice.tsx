@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, GetState, PayloadAction } from "@reduxjs/toolkit";
 import axios from "axios";
-import { RootState } from "Store/CentralStore";
+import { RootState } from "@Store/CentralStore";
 
 interface Destination {
   id: number;

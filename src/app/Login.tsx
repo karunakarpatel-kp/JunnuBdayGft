@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import FullWidthBtn from "Components/Common/BTN/FullWidthBtn";
+import FullWidthBtn from "@Components/Common/BTN/FullWidthBtn";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useState } from "react";

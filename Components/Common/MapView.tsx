@@ -1,5 +1,5 @@
 import { GoogleMaps } from "expo-maps";
-import { GoogleMapsColorScheme } from "node_modules/expo-maps/build/google/GoogleMaps.types";
+import { GoogleMapsColorScheme } from "./../../node_modules/expo-maps/build/google/GoogleMaps.types";
 import { View, StyleSheet } from "react-native";
 import { customMapStyling } from "../Common/customMapStyling";
 import { useImage } from "expo-image";
@@ -14,13 +14,10 @@ interface MapViewProps {
 
 const MapView = (props: MapViewProps) => {
   const { zoom, coordinates } = props;
-  const customMapIcon = useImage(
-    require("../../assets/BusIcons/dotMarker.svg"),
-    {
-      maxHeight: 35,
-      maxWidth: 35,
-    },
-  );
+  const customMapIcon = useImage(require("../../assets/BusIcons/dotMarker.svg"), {
+    maxHeight: 35,
+    maxWidth: 35,
+  });
   return (
     <View className="flex-1">
       <GoogleMaps.View

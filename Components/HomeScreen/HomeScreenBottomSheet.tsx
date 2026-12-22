@@ -1,8 +1,8 @@
-import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import { Text, View } from "react-native";
-import NearyByBuses from "./NearyByBuses";
+import BottomSheet from "@gorhom/bottom-sheet";
+import { View } from "react-native";
 import SearchBusComponent from "./SearchBusComponent";
 import { useMemo, useRef } from "react";
+import NearByStops from "./NearByStops";
 
 const HomeScreenBottomSheet = () => {
   const bottomSheetRef = useRef<BottomSheet>(null);
@@ -14,19 +14,8 @@ const HomeScreenBottomSheet = () => {
         <View className="">
           <SearchBusComponent />
         </View>
+        <NearByStops />
       </View>
-      <BottomSheetScrollView style={{ flex: 1 }}>
-        <View className="text-center border-0 border-red-500 ">
-          <View className="flex flex-row">
-            <Text className="flex-1 text-left pl-2 text-lg font-semibold py-2">
-              NearByBusses
-              <Text className="text-sm text-gray-500 ">(On This Route)</Text>
-            </Text>
-            <Text className="flex-1 text-right pr-3 font-bold text-brandColor">See All</Text>
-          </View>
-          <NearyByBuses />
-        </View>
-      </BottomSheetScrollView>
     </BottomSheet>
   );
 };

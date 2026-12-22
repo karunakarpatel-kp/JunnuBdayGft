@@ -6,7 +6,7 @@ import { Provider } from "react-redux";
 import centralStore from "../../Store/CentralStore";
 import "../../global.css";
 import { useCallback, useEffect, useState } from "react";
-import SplashScreenUI from "Components/SplashScreen/SplashScreenUI";
+import SplashScreenUI from "@Components/SplashScreen/SplashScreenUI";
 
 if (Platform.OS !== "web") {
   SplashScreen.preventAutoHideAsync().catch(console.warn);

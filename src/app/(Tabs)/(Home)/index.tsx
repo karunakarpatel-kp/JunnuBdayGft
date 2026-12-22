@@ -2,11 +2,11 @@ import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
-import HomeScreenMapUI from "Components/HomeScreen/HomeScreeMapUI";
-import HomeScreenBottomSheet from "Components/HomeScreen/HomeScreenBottomSheet";
+import HomeScreenMapUI from "@Components/HomeScreen/HomeScreeMapUI";
+import HomeScreenBottomSheet from "@Components/HomeScreen/HomeScreenBottomSheet";
 
-import { AppDispatch } from "Store/CentralStore";
-import { callUserLocationAccessService } from "Store/Slices/userLocationSlice";
+import { AppDispatch } from "@Store/CentralStore";
+import { callUserLocationAccessService } from "@Store/Slices/userLocationSlice";
 
 const HomeScreen = () => {
   const dispatch = useDispatch<AppDispatch>();

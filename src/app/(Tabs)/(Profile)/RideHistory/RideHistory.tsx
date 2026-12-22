@@ -1,5 +1,5 @@
 import { View, FlatList, Text } from "react-native";
-import Card from "Components/Profile/Card";
+import Card from "@Components/Profile/Card";
 import { Ionicons } from "@expo/vector-icons";
 
 const savedRouteData = [

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { View, Text, TextInput } from "react-native";
 import { Image } from "expo-image";
-import FullWidthBtn from "Components/Common/BTN/FullWidthBtn";
+import FullWidthBtn from "@Components/Common/BTN/FullWidthBtn";
 
 const image = require("../../../../../assets/BusIcons/ordinaryBus.png");
 

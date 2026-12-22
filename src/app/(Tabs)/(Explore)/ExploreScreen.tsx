@@ -1,5 +1,5 @@
-import ExploreMap from "Components/ExploreScreenComps/ExploreMap";
 import { View } from "react-native";
+import ExploreMap from "@Components/ExploreScreenComps/ExploreMap";
 
 const ExploreScreen = () => {
   return (

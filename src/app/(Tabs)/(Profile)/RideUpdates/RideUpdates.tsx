@@ -1,6 +1,6 @@
 import { View, FlatList, Text } from "react-native";
-import Card from "Components/Profile/Card";
-import FullWidthBtn from "Components/Common/BTN/FullWidthBtn";
+import Card from "@Components/Profile/Card";
+import FullWidthBtn from "@Components/Common/BTN/FullWidthBtn";
 import { Ionicons } from "@expo/vector-icons";
 
 const savedRouteData = [

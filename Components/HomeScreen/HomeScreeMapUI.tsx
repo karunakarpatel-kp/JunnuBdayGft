@@ -1,7 +1,7 @@
-import MapView from "Components/Common/MapView";
+import MapView from "@Components/Common/MapView";
 import { View } from "react-native";
 
-import { useAppSelector } from "Store/CentralStore";
+import { useAppSelector } from "@Store/CentralStore";
 
 const HomeScreenMapUI = () => {
   const PrsntUserLocation = useAppSelector((state) => state.userLocation.PrsntUserLocation);

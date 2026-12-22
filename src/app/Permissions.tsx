@@ -1,11 +1,11 @@
 import { Ionicons } from "@expo/vector-icons";
-import FullWidthBtn from "Components/Common/BTN/FullWidthBtn";
+import FullWidthBtn from "@Components/Common/BTN/FullWidthBtn";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useEffect } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from "react-native";
-import { useAppDispatch, useAppSelector } from "Store/CentralStore";
-import { callUserLocationAccessService } from "Store/Slices/userLocationSlice";
+import { useAppDispatch, useAppSelector } from "@Store/CentralStore";
+import { callUserLocationAccessService } from "@Store/Slices/userLocationSlice";
 
 const logo = require("../../assets/BusIcons/loginScreen.png");
 
@@ -71,7 +71,7 @@ const PermissionsScreen = () => {
                 ) : locationAccess.status === "PENDING" ? (
                   <View className="w-full py-3 bg-[#E7F7DF] rounded-xl border border-[#B4F34B] flex-row items-center gap-2 px-3">
                     <Text className="text-sm font-medium text-brandColor ">✓ Fetching your location ...!</Text>
-                    <Ionicons name="refresh-circle" className="animate-spin text-right" size={24} color={"red"} />
+                    <Ionicons name="refresh-circle" className="animate-spin text-right ml-48" size={24} color={"red"} />
                   </View>
                 ) : (
                   <FullWidthBtn text="Enable location" onPress={handleLocationPress} />
