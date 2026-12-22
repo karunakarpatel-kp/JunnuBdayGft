@@ -4,11 +4,13 @@ import devToolsEnhancer from "redux-devtools-expo-dev-plugin";
 
 import userLocation from "./Slices/userLocationSlice";
 import popularDestinationSlice from "./Slices/popularDestinationSlice";
+import nearByBusSlice from "./Slices/Buses/NearByBusSlice";
 
 const centralStore = configureStore({
   reducer: {
     userLocation: userLocation,
     popularDestinatonSlice: popularDestinationSlice,
+    nearByBusSlice: nearByBusSlice,
   },
   devTools: false,
   enhancers: (getDefaultEnhancers) => getDefaultEnhancers().concat(devToolsEnhancer()),

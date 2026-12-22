@@ -3,9 +3,13 @@ import { View } from "react-native";
 import SearchBusComponent from "./SearchBusComponent";
 import { useMemo, useRef } from "react";
 import NearByStops from "./NearByStops";
-import type { SharedValue } from "react-native-reanimated";
+import { SharedValue } from "react-native-reanimated";
 
-const HomeScreenBottomSheet = ({ animatedPosition }: { animatedPosition: SharedValue<number> }) => {
+interface HomeScreenBottomSheetProps {
+  animatedPosition: SharedValue<number>;
+}
+
+const HomeScreenBottomSheet = (props: HomeScreenBottomSheetProps) => {
   const bottomSheetRef = useRef<BottomSheet>(null);
   const snapPoints = useMemo(() => ["40%", "55%", "85%"], []);
 
@@ -15,7 +19,7 @@ const HomeScreenBottomSheet = ({ animatedPosition }: { animatedPosition: SharedV
       ref={bottomSheetRef}
       snapPoints={snapPoints}
       enableDynamicSizing={false}
-      animatedPosition={animatedPosition}
+      animatedPosition={props.animatedPosition}
     >
       <View className="bg-white sticky top-0">
         <View className="pb-0">
