@@ -1,8 +1,13 @@
 import { GoogleMaps } from "expo-maps";
-import { GoogleMapsColorScheme } from "./../../node_modules/expo-maps/build/google/GoogleMaps.types";
-import { View, StyleSheet } from "react-native";
+import {
+  GoogleMapsColorScheme,
+  GoogleMapsViewType,
+} from "./../../node_modules/expo-maps/build/google/GoogleMaps.types";
+import { View, StyleSheet, Pressable } from "react-native";
 import { customMapStyling } from "../Common/customMapStyling";
 import { useImage } from "expo-image";
+import { useRef } from "react";
+import { Ionicons } from "@expo/vector-icons";
 
 interface MapViewProps {
   coordinates: {
@@ -13,14 +18,26 @@ interface MapViewProps {
 }
 
 const MapView = (props: MapViewProps) => {
+  const mapRef = useRef<GoogleMapsViewType>(null);
   const { zoom, coordinates } = props;
+
   const customMapIcon = useImage(require("../../assets/BusIcons/dotMarker.svg"), {
     maxHeight: 35,
     maxWidth: 35,
   });
+
+  const onLocationPressHandler = () => {
+    const getToUserLocation = mapRef.current?.setCameraPosition({
+      coordinates: coordinates,
+      zoom: zoom,
+    });
+    return getToUserLocation;
+  };
+
   return (
     <View className="flex-1 relative">
       <GoogleMaps.View
+        ref={mapRef}
         style={styles.mapContainer}
         cameraPosition={{
           coordinates: coordinates,
@@ -45,12 +62,21 @@ const MapView = (props: MapViewProps) => {
         }
         properties={{
           mapType: GoogleMaps.MapType.NORMAL,
-          isMyLocationEnabled: true,
+          isMyLocationEnabled: false,
           mapStyleOptions: {
             json: JSON.stringify(customMapStyling),
           },
         }}
       />
+
+      <View className="absolute top-[45%] right-10 z-50 ">
+        <Pressable onPress={onLocationPressHandler} className="bg-white p-2 rounded-full mb-5">
+          <Ionicons name="locate-outline" size={24} color="#392475" aria-label="Your location" />
+        </Pressable>
+        <Pressable onPress={onLocationPressHandler} className="bg-white p-2 rounded-full hidden">
+          <Ionicons name="compass-outline" size={24} color="#392475" aria-label="Your location" />
+        </Pressable>
+      </View>
     </View>
   );
 };
