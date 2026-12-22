@@ -51,21 +51,22 @@ const MapView = (props: MapViewProps) => {
           },
         ]}
         colorScheme={GoogleMapsColorScheme.LIGHT}
-        uiSettings={
-          {
-            // compassEnabled: true,
-            // myLocationButtonEnabled: true,
-            // mapToolbarEnabled: true,
-            // zoomControlsEnabled: false,
-            // tiltGesturesEnabled: false,
-          }
-        }
+        uiSettings={{
+          // compassEnabled: true,
+          // myLocationButtonEnabled: true,
+          // mapToolbarEnabled: true,
+          zoomControlsEnabled: false,
+          // tiltGesturesEnabled: false,
+        }}
         properties={{
           mapType: GoogleMaps.MapType.NORMAL,
           isMyLocationEnabled: false,
           mapStyleOptions: {
             json: JSON.stringify(customMapStyling),
           },
+        }}
+        contentPadding={{
+          bottom: 0,
         }}
       />
 
