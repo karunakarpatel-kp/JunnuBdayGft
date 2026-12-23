@@ -36,7 +36,7 @@ export const callNearByBusService = createAsyncThunk("callNearByBusService", asy
   try {
     const resP = await axios.get(url, { params: params });
     const data = await resP.data;
-    console.log(data);
+    console.log(data, "data");
     return data;
   } catch (e) {
     console.log(e);
