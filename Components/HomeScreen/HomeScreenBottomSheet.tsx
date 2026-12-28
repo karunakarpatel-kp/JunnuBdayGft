@@ -2,17 +2,47 @@ import BottomSheet from "@gorhom/bottom-sheet";
 import { View } from "react-native";
 import { useMemo, useRef } from "react";
 import NearByStops from "@Components/HomeScreen/NearByStops";
-import SearchBusComponent from "@Components/HomeScreen/SearchBusComponent";
 import { SharedValue } from "react-native-reanimated";
-import OriginTextField from "@Components/Common/InputFields/OriginTextField";
+import PlacesTextField from "@Components/Common/InputFields/PlacesTextField";
+import { useAppDispatch } from "@Store/CentralStore";
+import { sendUserMasterData } from "@Store/Slices/User/userMasterSlice";
 
 interface HomeScreenBottomSheetProps {
   animatedPosition: SharedValue<number>;
 }
 
+interface incomingDataProps {
+  coordinates: {
+    latitude: number;
+    longitude: number;
+  };
+  formattedAddress: string;
+}
+
 const HomeScreenBottomSheet = (props: HomeScreenBottomSheetProps) => {
   const bottomSheetRef = useRef<BottomSheet>(null);
   const snapPoints = useMemo(() => ["40%", "55%", "85%"], []);
+  const dispatch = useAppDispatch();
+
+  const onOriginPressHandler = (incomingData: incomingDataProps) => {
+    dispatch(
+      sendUserMasterData({
+        userOriginFormattedAddress: incomingData.formattedAddress,
+        userOriginLatitude: incomingData.coordinates.latitude,
+        userOriginLongitude: incomingData.coordinates.longitude,
+      }),
+    );
+  };
+
+  const onDestinationPressHandler = (incomingData: incomingDataProps) => {
+    dispatch(
+      sendUserMasterData({
+        userDestinationFormattedAddress: incomingData.formattedAddress,
+        userDestinationLatitude: incomingData.coordinates.latitude,
+        userDestinationLongitude: incomingData.coordinates.longitude,
+      }),
+    );
+  };
 
   return (
     <BottomSheet
@@ -24,8 +54,8 @@ const HomeScreenBottomSheet = (props: HomeScreenBottomSheetProps) => {
     >
       <View className="bg-white sticky top-0">
         <View className="pb-0">
-          {/* <SearchBusComponent /> */}
-          <OriginTextField />
+          <PlacesTextField onPress={onOriginPressHandler} />
+          <PlacesTextField onPress={onDestinationPressHandler} />
         </View>
         <NearByStops />
       </View>

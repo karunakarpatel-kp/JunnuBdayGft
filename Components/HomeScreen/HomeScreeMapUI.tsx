@@ -1,11 +1,28 @@
 import { TextInput, View } from "react-native";
 
-import { useAppSelector } from "@Store/CentralStore";
+import { useAppDispatch, useAppSelector } from "@Store/CentralStore";
 import { Ionicons } from "@expo/vector-icons";
 import MapView from "@Components/Common/MapView";
+import { sendUserMasterData } from "@Store/Slices/User/userMasterSlice";
+import { useEffect } from "react";
 
 const HomeScreenMapUI = () => {
   const userLocationCoordinates = useAppSelector((state) => state.userLocation.coordinates);
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(
+      sendUserMasterData({
+        userLatitude: userLocationCoordinates.latitude,
+        userLongitude: userLocationCoordinates.longitude,
+        userAccuracy: userLocationCoordinates.accuracy,
+        userAltitude: userLocationCoordinates.altitude,
+        userAltitudeAccuracy: userLocationCoordinates.altitudeAccuracy,
+        userHeading: userLocationCoordinates.heading,
+        userSpeed: userLocationCoordinates.speed,
+      }),
+    );
+  }, [dispatch, userLocationCoordinates]);
 
   return (
     <View className="flex-1">

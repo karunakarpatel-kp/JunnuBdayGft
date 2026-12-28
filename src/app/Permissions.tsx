@@ -1,21 +1,20 @@
 import { Ionicons } from "@expo/vector-icons";
 import FullWidthBtn from "@Components/Common/BTN/FullWidthBtn";
-import { Image } from "expo-image";
+import { Image, useImage } from "expo-image";
 import { router } from "expo-router";
 import { useEffect } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from "react-native";
 import { useAppDispatch, useAppSelector } from "@Store/CentralStore";
 import { callUserLocationAccessService } from "@Store/Slices/userLocationSlice";
 
-const logo = require("../../assets/BusIcons/loginScreen.png");
-
 const PermissionsScreen = () => {
+  const logo = useImage(require("../../assets/BusIcons/loginScreen.png"));
   const dispatch = useAppDispatch();
   const locationAccess = useAppSelector((state) => state.userLocation.userLocationAccess);
 
   useEffect(() => {
     dispatch(callUserLocationAccessService());
-  }, []);
+  }, [dispatch]);
 
   const handleLocationPress = () => {
     dispatch(callUserLocationAccessService());

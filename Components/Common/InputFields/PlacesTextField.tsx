@@ -1,11 +1,24 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { GooglePlacesAutocomplete, GooglePlacesAutocompleteRef } from "react-native-google-places-autocomplete";
 import Animated from "react-native-reanimated";
 
-const OriginTextField = () => {
-  const [userSelectedOrigin, setUserSelectedOrigin] = useState<any>(undefined);
+interface SelectedOrigin {
+  formattedAddress: string;
+  coordinates: {
+    latitude: number;
+    longitude: number;
+  };
+}
+
+interface incomingProps {
+  onPress: any;
+}
+
+const PlacesTextField = (props: incomingProps) => {
+  const { onPress } = props;
+  const [userSelectedOrigin, setUserSelectedOrigin] = useState<SelectedOrigin | null>(null);
   const googlePlacesRef = useRef<GooglePlacesAutocompleteRef>(null);
 
   const onPressInputField = ({ data, detail }: any) => {
@@ -18,13 +31,26 @@ const OriginTextField = () => {
   const onclearBtnPrsHandler = () => {
     googlePlacesRef.current?.clear();
     googlePlacesRef.current?.focus();
-    setUserSelectedOrigin(undefined);
+    setUserSelectedOrigin(null);
   };
 
-  console.log(userSelectedOrigin);
+  useEffect(() => {
+    if (userSelectedOrigin !== null) {
+      onPress(userSelectedOrigin);
+    }
+    if (userSelectedOrigin === null) {
+      onPress({
+        coordinates: {
+          latitude: null,
+          longitude: null,
+        },
+        formattedAddress: null,
+      });
+    }
+  }, [onPress, userSelectedOrigin]);
 
   return (
-    <Animated.View className="border border-red-500 p-5">
+    <Animated.View className="px-5 py-2 ">
       <GooglePlacesAutocomplete
         ref={googlePlacesRef}
         isNewPlacesAPI={true}
@@ -50,7 +76,6 @@ const OriginTextField = () => {
         textInputProps={{
           placeholder: "Where are you going?",
           placeholderTextColor: "black",
-          className: "my-1",
         }}
         renderLeftButton={() => {
           return (
@@ -75,43 +100,55 @@ const OriginTextField = () => {
   );
 };
 
-export default OriginTextField;
+export default PlacesTextField;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flex: 0,
+    width: "100%",
   },
   textInputContainer: {
     flexDirection: "row",
+    alignItems: "center",
+    minHeight: 48,
     backgroundColor: "#F1F5F9",
     borderRadius: 5,
     // backgroundColor: "#F8FAFC",
   },
   textInput: {
+    height: 48,
+    marginBottom: 0,
     fontSize: 15,
     flex: 1,
     color: "black",
     // backgroundColor: "#F1F5F9",
     backgroundColor: "#F8FAFC",
     paddingVertical: 8,
+    paddingHorizontal: 12,
   },
   poweredContainer: {
     justifyContent: "flex-end",
     alignItems: "center",
-    borderWidth: 1,
-    borderColor: "green",
-    borderBottomRightRadius: 5,
-    borderBottomLeftRadius: 5,
     // borderColor: "#c8c7cc",
   },
-  powered: {},
-  listView: {},
-  row: {
+  listView: {
+    flexGrow: 0,
+    maxHeight: 240,
+    marginTop: 6,
     backgroundColor: "#FFFFFF",
-    padding: 13,
-    height: 44,
-    flexDirection: "row",
+    borderRadius: 12,
+    borderLeftWidth: 1,
+    borderLeftColor: "#F1F5F9",
+    borderRightColor: "#F1F5F9",
   },
+  row: {
+    paddingVertical: 12,
+    paddingHorizontal: 10,
+  },
+  powered: {
+    display: "none",
+  },
+
   separator: {
     height: 0.5,
     backgroundColor: "#c8c7cc",
