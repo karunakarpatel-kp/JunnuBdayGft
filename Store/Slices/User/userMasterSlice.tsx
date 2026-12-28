@@ -10,8 +10,8 @@ interface userMasterDataProps {
   userHeading: number | null;
   userSpeed: number | null;
   userOriginFormattedAddress: string | null;
-  userOriginLatitude: number | null;
-  userOriginLongitude: number | null;
+  userOriginLatitude: number | undefined;
+  userOriginLongitude: number | undefined;
   userDestinationFormattedAddress: string | null;
   userDestinationLatitude: number | null;
   userDestinationLongitude: number | null;
@@ -32,8 +32,8 @@ const initialState: userMasterDataState = {
     userHeading: null,
     userSpeed: null,
     userOriginFormattedAddress: null,
-    userOriginLatitude: null,
-    userOriginLongitude: null,
+    userOriginLatitude: undefined,
+    userOriginLongitude: undefined,
     userDestinationFormattedAddress: null,
     userDestinationLatitude: null,
     userDestinationLongitude: null,

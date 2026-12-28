@@ -1,12 +1,13 @@
 import { GoogleMaps } from "expo-maps";
 import {
   GoogleMapsColorScheme,
+  GoogleMapsPolyline,
   GoogleMapsViewType,
 } from "./../../node_modules/expo-maps/build/google/GoogleMaps.types";
 import { View, StyleSheet, Pressable } from "react-native";
 import { customMapStyling } from "../Common/customMapStyling";
 import { useImage } from "expo-image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { useAppDispatch, useAppSelector } from "@Store/CentralStore";
 import { callUserLocationAccessService } from "@Store/Slices/userLocationSlice";
@@ -21,11 +22,11 @@ interface MapViewProps {
 
 const MapView = (props: MapViewProps) => {
   const { zoom, coordinates } = props;
-
   const dispatch = useAppDispatch();
-
+  const [polyLine, setPolyLine] = useState<GoogleMapsPolyline | undefined>(undefined);
   const latestUserCoordinates = useAppSelector((state) => state.userLocation.coordinates);
   const latestUserLocationServiceStatus = useAppSelector((state) => state.userLocation.userLocationAccess);
+  const userMasterData = useAppSelector((state) => state.userMasterSlice.userMasterData);
 
   const mapRef = useRef<GoogleMapsViewType>(null);
 
@@ -49,6 +50,24 @@ const MapView = (props: MapViewProps) => {
     }
   };
 
+  const polyLineData = [
+    {
+      id: "Origin_Destination_PolyLine",
+      coordinates: [
+        {
+          latitude: userMasterData.userOriginLatitude ? userMasterData.userOriginLatitude : undefined,
+          longitude: userMasterData.userOriginLongitude ? userMasterData.userOriginLongitude : undefined,
+        },
+        {
+          latitude: userMasterData.userDestinationLatitude ? userMasterData.userDestinationLatitude : undefined,
+          longitude: userMasterData.userDestinationLongitude ? userMasterData.userDestinationLongitude : undefined,
+        },
+      ],
+      color: "red",
+      width: 2,
+    },
+  ];
+
   return (
     <View className="flex-1 relative">
       <GoogleMaps.View
@@ -65,6 +84,8 @@ const MapView = (props: MapViewProps) => {
             anchor: { x: 0.5, y: 0.5 },
           },
         ]}
+
+        polylines={polyLineData}
         colorScheme={GoogleMapsColorScheme.LIGHT}
         uiSettings={{
           // compassEnabled: true,
