@@ -8,6 +8,8 @@ import { customMapStyling } from "../Common/customMapStyling";
 import { useImage } from "expo-image";
 import { useRef } from "react";
 import { Ionicons } from "@expo/vector-icons";
+import { useAppDispatch, useAppSelector } from "@Store/CentralStore";
+import { callUserLocationAccessService } from "@Store/Slices/userLocationSlice";
 
 interface MapViewProps {
   coordinates: {
@@ -18,8 +20,14 @@ interface MapViewProps {
 }
 
 const MapView = (props: MapViewProps) => {
-  const mapRef = useRef<GoogleMapsViewType>(null);
   const { zoom, coordinates } = props;
+
+  const dispatch = useAppDispatch();
+
+  const latestUserCoordinates = useAppSelector((state) => state.userLocation.coordinates);
+  const latestUserLocationServiceStatus = useAppSelector((state) => state.userLocation.userLocationAccess);
+
+  const mapRef = useRef<GoogleMapsViewType>(null);
 
   const customMapIcon = useImage(require("../../assets/BusIcons/dotMarker.svg"), {
     maxHeight: 35,
@@ -27,11 +35,18 @@ const MapView = (props: MapViewProps) => {
   });
 
   const onLocationPressHandler = () => {
-    const getToUserLocation = mapRef.current?.setCameraPosition({
-      coordinates: coordinates,
-      zoom: zoom,
-    });
-    return getToUserLocation;
+    dispatch(callUserLocationAccessService());
+    if (latestUserLocationServiceStatus.status === "FULFILLED") {
+      const getUserOnMap = mapRef.current?.setCameraPosition({
+        coordinates: {
+          latitude: latestUserCoordinates.latitude,
+          longitude: latestUserCoordinates.longitude,
+        },
+        duration: 120,
+        zoom: 15,
+      });
+      return getUserOnMap;
+    }
   };
 
   return (
@@ -70,9 +85,19 @@ const MapView = (props: MapViewProps) => {
         }}
       />
 
-      <View className="absolute top-[45%] right-10 z-50 ">
+      <View className="absolute  right-10 bottom-10 z-50 ">
         <Pressable onPress={onLocationPressHandler} className="bg-white p-2 rounded-full mb-5">
-          <Ionicons name="locate-outline" size={24} color="#392475" aria-label="Your location" />
+          {latestUserLocationServiceStatus.status === "PENDING" ? (
+            <Ionicons
+              name="refresh-circle-outline"
+              className="animate-spin"
+              size={24}
+              color="green"
+              aria-label="Fetching your location"
+            />
+          ) : (
+            <Ionicons name="locate-outline" size={24} color="#392475" aria-label="Your location" />
+          )}
         </Pressable>
         <Pressable onPress={onLocationPressHandler} className="bg-white p-2 rounded-full hidden">
           <Ionicons name="compass-outline" size={24} color="#392475" aria-label="Your location" />

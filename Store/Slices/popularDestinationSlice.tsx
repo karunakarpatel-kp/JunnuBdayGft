@@ -32,8 +32,8 @@ const initialState: PopularDestinationState = {
 
 export const callPopularDestinationService = createAsyncThunk("callPopularDestinationService", async (_, thunkAPI) => {
   const currentState = thunkAPI.getState() as RootState;
-  const lat = currentState.userLocation.PrsntUserLocation.latitude;
-  const long = currentState.userLocation.PrsntUserLocation.longitude;
+  const lat = currentState.userLocation.coordinates.latitude;
+  const long = currentState.userLocation.coordinates.longitude;
   const url = `https://places.googleapis.com/v1/places:searchNearby`;
   const reqBody = {
     includedTypes: ["bus_station", "bus_stop", "train_station", "district"],

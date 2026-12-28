@@ -19,22 +19,12 @@ interface userLocationAccess {
 }
 
 interface userLocationState {
-  locationCoordinates: locationCoordinates;
-  PrsntUserLocation: locationCoordinates;
   userLocationAccess: userLocationAccess;
+  coordinates: locationCoordinates;
 }
 
 const initialState: userLocationState = {
-  locationCoordinates: {
-    accuracy: 0,
-    altitude: 0,
-    altitudeAccuracy: 0,
-    heading: 0,
-    latitude: undefined,
-    longitude: undefined,
-    speed: 0,
-  },
-  PrsntUserLocation: {
+  coordinates: {
     accuracy: 0,
     altitude: 0,
     altitudeAccuracy: 0,
@@ -81,11 +71,8 @@ const userLocationSlice = createSlice({
   name: "userLocationSlice",
   initialState,
   reducers: {
-    getLocationCoordinates: (state: userLocationState, action: PayloadAction<locationCoordinates>) => {
-      state.locationCoordinates = action.payload;
-    },
     sendUserLocation: (state: userLocationState, action: PayloadAction<locationCoordinates>) => {
-      state.PrsntUserLocation = action.payload;
+      state.coordinates = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -103,6 +90,6 @@ const userLocationSlice = createSlice({
   },
 });
 
-export const { sendUserLocation, getLocationCoordinates } = userLocationSlice.actions;
+export const { sendUserLocation } = userLocationSlice.actions;
 
 export default userLocationSlice.reducer;

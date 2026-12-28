@@ -4,10 +4,15 @@ import axios from "axios";
 
 interface nearByBus {
   id: string;
-  latitude: number;
-  longitude: number;
-  destination: string;
-  routeNumber: string;
+  bus: string;
+  lat: number;
+  long: number;
+  bearing: number;
+  speed_kmh: number;
+  fix_age_s: number;
+  map: string;
+  route: string;
+  distance: number;
 }
 
 interface nearByBusService {
@@ -24,8 +29,8 @@ const initialState: nearByBusService = {
 
 export const callNearByBusService = createAsyncThunk("callNearByBusService", async (_, thunkAPI) => {
   const currentState = thunkAPI.getState() as RootState;
-  const lat = currentState.userLocation.PrsntUserLocation.latitude;
-  const long = currentState.userLocation.PrsntUserLocation.longitude;
+  const lat = currentState.userLocation.coordinates.latitude;
+  const long = currentState.userLocation.coordinates.longitude;
   const url = "https://api.reclaim.city/transit/v1/buses";
   const params = {
     system: "tgsrtc",
@@ -36,7 +41,6 @@ export const callNearByBusService = createAsyncThunk("callNearByBusService", asy
   try {
     const resP = await axios.get(url, { params: params });
     const data = await resP.data;
-    console.log(data, "data");
     return data;
   } catch (e) {
     console.log(e);

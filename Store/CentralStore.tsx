@@ -2,7 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { useDispatch, useSelector } from "react-redux";
 import devToolsEnhancer from "redux-devtools-expo-dev-plugin";
 
-import userLocation from "./Slices/userLocationSlice";
+import userLocation from "@Store/Slices/userLocationSlice";
 import popularDestinationSlice from "./Slices/popularDestinationSlice";
 import nearByBusSlice from "./Slices/Buses/NearByBusSlice";
 

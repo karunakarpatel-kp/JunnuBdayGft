@@ -1,9 +1,10 @@
 import BottomSheet from "@gorhom/bottom-sheet";
 import { View } from "react-native";
-import SearchBusComponent from "./SearchBusComponent";
 import { useMemo, useRef } from "react";
-import NearByStops from "./NearByStops";
+import NearByStops from "@Components/HomeScreen/NearByStops";
+import SearchBusComponent from "@Components/HomeScreen/SearchBusComponent";
 import { SharedValue } from "react-native-reanimated";
+import OriginTextField from "@Components/Common/InputFields/OriginTextField";
 
 interface HomeScreenBottomSheetProps {
   animatedPosition: SharedValue<number>;
@@ -23,7 +24,8 @@ const HomeScreenBottomSheet = (props: HomeScreenBottomSheetProps) => {
     >
       <View className="bg-white sticky top-0">
         <View className="pb-0">
-          <SearchBusComponent />
+          {/* <SearchBusComponent /> */}
+          <OriginTextField />
         </View>
         <NearByStops />
       </View>
