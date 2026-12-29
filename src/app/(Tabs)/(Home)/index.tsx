@@ -5,13 +5,14 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import HomeScreenMapUI from "@Components/HomeScreen/HomeScreeMapUI";
 import HomeScreenBottomSheet from "@Components/HomeScreen/HomeScreenBottomSheet";
 
-import { AppDispatch } from "@Store/CentralStore";
+import { AppDispatch, useAppSelector } from "@Store/CentralStore";
 import { callUserLocationAccessService } from "@Store/Slices/userLocationSlice";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { callNearByBusService } from "@Store/Slices/Buses/NearByBusSlice";
 
 const HomeScreen = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const { latitude, longitude } = useAppSelector((state) => state.userLocation.coordinates);
   const [containerHeight, setContainerHeight] = useState<number>(0);
   const animatedPosition = useSharedValue(-1);
 
@@ -25,11 +26,24 @@ const HomeScreen = () => {
     };
   });
 
-  // When the user login or lands on HomeScreen UI, we need to grab userLocation.
+  // When the user login or lands on HomeScreen UI, we need to grab userLocation and after getting it we need to get nearbybusess list...
   useEffect(() => {
     dispatch(callUserLocationAccessService());
-    dispatch(callNearByBusService());
   }, [dispatch]);
+
+  useEffect(() => {
+    if (
+      typeof latitude !== "number" ||
+      typeof longitude !== "number" ||
+      !Number.isFinite(latitude) ||
+      !Number.isFinite(longitude) ||
+      Math.abs(latitude) > 90 ||
+      Math.abs(longitude) > 180
+    )
+      return;
+    const request = dispatch(callNearByBusService({ latitude, longitude }));
+    return () => request.abort();
+  }, [dispatch, latitude, longitude]);
 
   return (
     <GestureHandlerRootView

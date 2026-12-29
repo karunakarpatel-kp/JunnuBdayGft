@@ -1,11 +1,12 @@
 import BottomSheet from "@gorhom/bottom-sheet";
 import { View } from "react-native";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import NearByStops from "@Components/HomeScreen/NearByStops";
 import { SharedValue } from "react-native-reanimated";
 import PlacesTextField from "@Components/Common/InputFields/PlacesTextField";
 import { useAppDispatch } from "@Store/CentralStore";
 import { sendUserMasterData } from "@Store/Slices/User/userMasterSlice";
+import { callNearByBusService } from "@Store/Slices/Buses/NearByBusSlice";
 
 interface HomeScreenBottomSheetProps {
   animatedPosition: SharedValue<number>;

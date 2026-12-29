@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { View, Text, TextInput } from "react-native";
-import { Image } from "expo-image";
+import { Image, useImage } from "expo-image";
 import FullWidthBtn from "@Components/Common/BTN/FullWidthBtn";
 
-const image = require("../../../../../assets/BusIcons/ordinaryBus.png");
-
 const PersonalDetails = () => {
+  const image = useImage(require("../../../../../assets/BusIcons/palleVelugu.png"));
   const [inputDestination, setInputDestination] = useState<string>("");
 
   const onUserInputHandler = (text: string) => {

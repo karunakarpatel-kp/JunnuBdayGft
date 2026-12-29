@@ -1,5 +1,4 @@
 import { TextInput, View } from "react-native";
-
 import { useAppDispatch, useAppSelector } from "@Store/CentralStore";
 import { Ionicons } from "@expo/vector-icons";
 import MapView from "@Components/Common/MapView";
@@ -10,6 +9,7 @@ const HomeScreenMapUI = () => {
   const userLocationCoordinates = useAppSelector((state) => state.userLocation.coordinates);
   const dispatch = useAppDispatch();
 
+  // Send the user's data to centralStore.
   useEffect(() => {
     dispatch(
       sendUserMasterData({
