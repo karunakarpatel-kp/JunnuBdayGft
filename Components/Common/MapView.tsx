@@ -1,13 +1,12 @@
 import { GoogleMaps } from "expo-maps";
 import {
   GoogleMapsColorScheme,
-  GoogleMapsPolyline,
   GoogleMapsViewType,
 } from "./../../node_modules/expo-maps/build/google/GoogleMaps.types";
 import { View, StyleSheet, Pressable } from "react-native";
 import { customMapStyling } from "../Common/customMapStyling";
 import { useImage } from "expo-image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { useAppDispatch, useAppSelector } from "@Store/CentralStore";
 import { callUserLocationAccessService } from "@Store/Slices/userLocationSlice";
@@ -23,16 +22,21 @@ interface MapViewProps {
 const MapView = (props: MapViewProps) => {
   const { zoom, coordinates } = props;
   const dispatch = useAppDispatch();
-  const [polyLine, setPolyLine] = useState<GoogleMapsPolyline | undefined>(undefined);
   const latestUserCoordinates = useAppSelector((state) => state.userLocation.coordinates);
   const latestUserLocationServiceStatus = useAppSelector((state) => state.userLocation.userLocationAccess);
   const userMasterData = useAppSelector((state) => state.userMasterSlice.userMasterData);
+  const nearByBusesList = useAppSelector((state) => state.nearByBusSlice.data);
 
   const mapRef = useRef<GoogleMapsViewType>(null);
 
   const customMapIcon = useImage(require("../../assets/BusIcons/dotMarker.svg"), {
     maxHeight: 35,
     maxWidth: 35,
+  });
+
+  const busIcon = useImage(require("../../assets/BusIcons/deluxeBus.png"), {
+    maxHeight: 45,
+    maxWidth: 45,
   });
 
   const onLocationPressHandler = () => {
@@ -79,10 +83,20 @@ const MapView = (props: MapViewProps) => {
         }}
         markers={[
           {
+            id: "user-location",
             coordinates: coordinates,
             icon: customMapIcon ?? undefined,
             anchor: { x: 0.5, y: 0.5 },
           },
+          ...nearByBusesList.map((singleBus) => ({
+            id: `bus-${singleBus.id} || singleBus.bus`,
+            coordinates: {
+              latitude: singleBus.lat,
+              longitude: singleBus.lon,
+            },
+            icon: busIcon ?? undefined,
+            anchor: { x: 0.5, y: 0.5 },
+          })),
         ]}
 
         polylines={polyLineData}
