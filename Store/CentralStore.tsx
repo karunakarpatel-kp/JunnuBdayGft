@@ -6,6 +6,7 @@ import userLocation from "@Store/Slices/userLocationSlice";
 import popularDestinationSlice from "./Slices/popularDestinationSlice";
 import nearByBusSlice from "./Slices/Buses/NearByBusSlice";
 import userMasterSlice from "./Slices/User/userMasterSlice";
+import nearByBusStopSlice from "./Slices/Buses/NearByBusStopSlice";
 
 const centralStore = configureStore({
   reducer: {
@@ -13,6 +14,7 @@ const centralStore = configureStore({
     popularDestinatonSlice: popularDestinationSlice,
     nearByBusSlice: nearByBusSlice,
     userMasterSlice: userMasterSlice,
+    nearByBusStopSlice: nearByBusStopSlice,
   },
   devTools: false,
   enhancers: (getDefaultEnhancers) => getDefaultEnhancers().concat(devToolsEnhancer()),

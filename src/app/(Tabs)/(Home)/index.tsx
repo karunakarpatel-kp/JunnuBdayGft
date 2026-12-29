@@ -9,6 +9,7 @@ import { AppDispatch, useAppSelector } from "@Store/CentralStore";
 import { callUserLocationAccessService } from "@Store/Slices/userLocationSlice";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { callNearByBusService } from "@Store/Slices/Buses/NearByBusSlice";
+import { callNearbyBusStopService } from "@Store/Slices/Buses/NearByBusStopSlice";
 
 const HomeScreen = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -42,6 +43,8 @@ const HomeScreen = () => {
     )
       return;
     const request = dispatch(callNearByBusService({ latitude, longitude }));
+    // Calling out NearBybusStopService in here
+    dispatch(callNearbyBusStopService());
     return () => request.abort();
   }, [dispatch, latitude, longitude]);
 

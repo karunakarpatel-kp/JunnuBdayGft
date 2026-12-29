@@ -53,7 +53,7 @@ const HomeScreenBottomSheet = (props: HomeScreenBottomSheetProps) => {
       enableDynamicSizing={false}
       animatedPosition={props.animatedPosition}
     >
-      <View className="bg-white sticky top-0">
+      <View className="bg-white flex-1">
         <View className="pb-0">
           <PlacesTextField onPress={onOriginPressHandler} />
           <PlacesTextField onPress={onDestinationPressHandler} />

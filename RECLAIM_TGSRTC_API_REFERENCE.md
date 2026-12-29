@@ -118,12 +118,11 @@ Other fields include map URL, state, kind, and `llms_txt`. Pass the returned `id
 
 **URL:** `https://api.reclaim.city/transit/v1/stops`
 
-| Query        | Type/range    | Meaning                                         |
-| ------------ | ------------- | ----------------------------------------------- |
-| `system`     | string        | `tgsrtc`                                        |
-| `q`          | string        | Fuzzy stop/place name, or `lat,lon`             |
-| `lat`, `lon` | number        | Nearby-stop search; approximately 1 km coverage |
-| `limit`      | integer, 1–25 | Maximum returned results                        |
+| Query    | Type/range    | Meaning                             |
+| -------- | ------------- | ----------------------------------- |
+| `system` | string        | `tgsrtc`                            |
+| `q`      | string        | Fuzzy stop/place name, or `lat,lon` |     | `lat`, `lon` | number | Nearby-stop search; approximately 1 km coverage |
+| `limit`  | integer, 1–25 | Maximum returned results            |
 
 Supply a search name or coordinate pair; do not assume an empty search lists all stops.
 
