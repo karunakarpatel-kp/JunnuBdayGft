@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { GooglePlacesAutocomplete, GooglePlacesAutocompleteRef } from "react-native-google-places-autocomplete";
@@ -14,10 +15,12 @@ interface SelectedOrigin {
 
 interface incomingProps {
   onPress: any;
+  onFocus?: () => void;
+  onComplete?: () => void;
 }
 
 const PlacesTextField = (props: incomingProps) => {
-  const { onPress } = props;
+  const { onPress, onFocus, onComplete } = props;
   const [userSelectedOrigin, setUserSelectedOrigin] = useState<SelectedOrigin | null>(null);
   const googlePlacesRef = useRef<GooglePlacesAutocompleteRef>(null);
 
@@ -26,6 +29,7 @@ const PlacesTextField = (props: incomingProps) => {
     const coordinates = detail.location;
     const userOriginData = { formattedAddress, coordinates };
     setUserSelectedOrigin(userOriginData);
+    onComplete?.();
   };
 
   const onclearBtnPrsHandler = () => {
@@ -58,6 +62,7 @@ const PlacesTextField = (props: incomingProps) => {
         fetchDetails={true}
         debounce={300}
         minLength={3}
+        keyboardShouldPersistTaps="handled"
         requestUrl={{
           useOnPlatform: "all",
           url: "https://places.googleapis.com",
@@ -74,6 +79,10 @@ const PlacesTextField = (props: incomingProps) => {
           console.log(error);
         }}
         textInputProps={{
+          InputComp: BottomSheetTextInput,
+          onFocus,
+          onSubmitEditing: onComplete,
+          returnKeyType: "done",
           placeholder: "Where are you going?",
           placeholderTextColor: "black",
         }}

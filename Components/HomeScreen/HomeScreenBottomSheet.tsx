@@ -1,12 +1,11 @@
 import BottomSheet from "@gorhom/bottom-sheet";
-import { View } from "react-native";
-import { useEffect, useMemo, useRef } from "react";
+import { Keyboard, View } from "react-native";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import NearByStops from "@Components/HomeScreen/NearByStops";
 import { SharedValue } from "react-native-reanimated";
 import PlacesTextField from "@Components/Common/InputFields/PlacesTextField";
 import { useAppDispatch } from "@Store/CentralStore";
 import { sendUserMasterData } from "@Store/Slices/User/userMasterSlice";
-import { callNearByBusService } from "@Store/Slices/Buses/NearByBusSlice";
 
 interface HomeScreenBottomSheetProps {
   animatedPosition: SharedValue<number>;
@@ -22,8 +21,24 @@ interface incomingDataProps {
 
 const HomeScreenBottomSheet = (props: HomeScreenBottomSheetProps) => {
   const bottomSheetRef = useRef<BottomSheet>(null);
-  const snapPoints = useMemo(() => ["40%", "55%", "85%"], []);
+  const snapPoints = useMemo(() => ["50%", "80%"], []);
   const dispatch = useAppDispatch();
+
+  const onInputFocus = useCallback(() => {
+    bottomSheetRef.current?.snapToIndex(1);
+  }, []);
+
+  const onInputComplete = useCallback(() => {
+    Keyboard.dismiss();
+    bottomSheetRef.current?.snapToIndex(0);
+  }, []);
+
+  useEffect(() => {
+    const subscription = Keyboard.addListener("keyboardDidHide", () => {
+      bottomSheetRef.current?.snapToIndex(0);
+    });
+    return () => subscription.remove();
+  }, []);
 
   const onOriginPressHandler = (incomingData: incomingDataProps) => {
     dispatch(
@@ -51,12 +66,15 @@ const HomeScreenBottomSheet = (props: HomeScreenBottomSheetProps) => {
       ref={bottomSheetRef}
       snapPoints={snapPoints}
       enableDynamicSizing={false}
+      keyboardBehavior="extend"
+      keyboardBlurBehavior="none"
+      android_keyboardInputMode="adjustResize"
       animatedPosition={props.animatedPosition}
     >
       <View className="bg-white flex-1">
         <View className="pb-0">
-          <PlacesTextField onPress={onOriginPressHandler} />
-          <PlacesTextField onPress={onDestinationPressHandler} />
+          <PlacesTextField onPress={onOriginPressHandler} onFocus={onInputFocus} onComplete={onInputComplete} />
+          <PlacesTextField onPress={onDestinationPressHandler} onFocus={onInputFocus} onComplete={onInputComplete} />
         </View>
         <NearByStops />
       </View>

@@ -43,7 +43,8 @@ export const callNearbyBusStopService = createAsyncThunk("callNearbyBusStops", a
     lat: userCentralData.userLatitude,
     lon: userCentralData.userLongitude,
     radius_m: 5000,
-    q: "narsampet",
+    // we have to pass the user location fromatted address in below.
+    q: userCentralData.userOriginFormattedAddress ?? "narsampet",
   };
 
   try {
