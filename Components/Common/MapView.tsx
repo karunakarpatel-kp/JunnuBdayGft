@@ -6,7 +6,7 @@ import {
 import { View, StyleSheet, Pressable } from "react-native";
 import { customMapStyling } from "../Common/customMapStyling";
 import { useImage } from "expo-image";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { useAppDispatch, useAppSelector } from "@Store/CentralStore";
 import { callUserLocationAccessService } from "@Store/Slices/userLocationSlice";
